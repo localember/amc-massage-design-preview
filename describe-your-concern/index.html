@@ -59,14 +59,25 @@
 <h1>Patient <em>concern</em></h1>
 <p class="lead">Your experience matters to us. Let our team know how we can help make things right.</p>
 <div class="chips"><span>$59 initial consultation and 60-minute massage</span><span>11 Central Texas offices</span><span>Licensed massage therapists</span></div>
-<div class="ph-ctas"><a class="btn btn-primary" href="../special/">Book the $59 Special</a>
+<div class="ph-ctas"><a class="btn btn-primary" href="#inquiry">Send a concern</a>
 <a class="btn btn-ghost" href="#locations">Find a Location</a></div>
 </div>
 </div></section>
 <section class="band"><div class="wrap page-grid"><article class="prose">
 <p>We do our best to help each patient reach their healthcare goals. Please let us know what we could have done to improve your experience in our office. Please fill out the form below, including all required fields.</p>
 
-<div class="placeholder-box"><strong>[PLACEHOLDER: AMC to provide patient concern / feedback form (11 offices)]</strong><span>Patient concern form or dedicated patient-relations email and phone number are needed from AMC.</span></div>
+<h2>Send your concern</h2><p>Choose the office you visited and send your concern. The office will follow up. Submitting this form does not confirm an appointment.</p><div class="formbox" id="inquiry"><label for="inquiry-name">Name</label><input id="inquiry-name" name="name" type="text" autocomplete="name"><label for="inquiry-email">Email</label><input id="inquiry-email" name="email" type="email" autocomplete="email"><label for="inquiry-phone">Phone</label><input id="inquiry-phone" name="phone" type="tel" autocomplete="tel"><label for="inquiry-message">Message</label><textarea id="inquiry-message" name="message" rows="4"></textarea><label for="inquiry-office">Office</label><select id="inquiry-office" name="office_choice" data-office-select required><option value="">Choose an office</option>
+<option value="Copperas Cove">Copperas Cove</option>
+<option value="Georgetown">Georgetown</option>
+<option value="West Georgetown">West Georgetown</option>
+<option value="Hewitt">Hewitt</option>
+<option value="Jarrell">Jarrell</option>
+<option value="Killeen">Killeen</option>
+<option value="Round Rock">Round Rock</option>
+<option value="Taylor">Taylor</option>
+<option value="Temple">Temple</option>
+<option value="Waco">Waco</option>
+<option value="North Waco">North Waco</option></select><input type="hidden" name="office" value=""><input type="hidden" name="source" value="anthonymassage.com"><button class="btn btn-primary" type="button">Send concern</button><p class="off"></p></div>
 <p>If you would like to speak directly with an office manager, please call the office you visited from the list below.</p>
 </article>
 <aside class="aside">
@@ -146,5 +157,8 @@
 </footer>
 <div class="scta" id="scta" role="region" aria-label="Call or book"><div class="wrap"><a class="btn btn-ghost" href="../#locations">Call an Office</a><a class="btn btn-primary" href="../special/">Book the $59 Special</a></div></div>
 <script src="../assets/sticky-cta.js" defer></script>
+<script src="../assets/analytics.js" defer></script>
+<script src="../assets/lead-form.js" defer></script>
+
 </body>
 </html>
