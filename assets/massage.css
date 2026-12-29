@@ -102,3 +102,13 @@ footer .f-locs a{white-space:nowrap}
 /* Clearly marked content placeholders for AMC review */
 .placeholder-box{background:#fff8eb;border:2px dashed #c47d14;border-radius:10px;padding:16px 20px;margin:18px 0;color:#4a2f00;font-size:15px}
 .placeholder-box strong{font-family:var(--head);display:block;margin-bottom:4px;color:#7a4b00}
+/* Restore button text contrast inside .prose (Item 2) */
+.prose a.btn-primary,.prose a.btn-primary:hover,.prose a.btn-primary:focus-visible{color:var(--ink);text-decoration:none}
+.prose a.btn-dark,.prose a.btn-dark:hover,.prose a.btn-dark:focus-visible{color:#fff;text-decoration:none}
+.prose a.btn-ghost,.prose a.btn-ghost:hover,.prose a.btn-ghost:focus-visible{text-decoration:none}
+/* Footer logo proportions at every width & 192px height at 1440 (Item 4) */
+footer .logo-w{width:auto;max-width:100%;height:192px;object-fit:contain;object-position:left center;margin-bottom:18px}
+@media (max-width:760px){footer .logo-w{width:240px;height:auto}}
+/* Accessible text link blue: #087094 (same 195deg hue; 5.59:1 on #fff, 5.35:1 on #fafaf8, 5.13:1 on #f3f6f1) (Item 8) */
+:root{--link-blue:#087094}
+.prose a:not(.btn),.loc .links a,.acard li a,.svc .more,.member a,.legal-page a,.nav a:hover,.pill:hover,.vids a,.postlist a:hover,.leaflet-popup-content a,.answer-note a,.costbox a{color:var(--link-blue)}
