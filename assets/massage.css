@@ -112,3 +112,10 @@ footer .logo-w{width:auto;max-width:100%;height:192px;object-fit:contain;object-
 /* Accessible text link blue: #087094 (same 195deg hue; 5.59:1 on #fff, 5.35:1 on #fafaf8, 5.13:1 on #f3f6f1) (Item 8) */
 :root{--link-blue:#087094}
 .prose a:not(.btn),.loc .links a,.acard li a,.svc .more,.member a,.legal-page a,.nav a:hover,.pill:hover,.vids a,.postlist a:hover,.leaflet-popup-content a,.answer-note a,.costbox a{color:var(--link-blue)}
+/* Main nav is a ul/li so page links sit inside the nav. Reset the list box so the bar matches the previous flex row. */
+.nav > ul{display:flex;align-items:center;gap:20px;list-style:none;margin:0;padding:0}
+.nav > ul > li{list-style:none;margin:0;padding:0}
+@media (max-width:1060px){
+  .hdr.open .nav > ul{flex-direction:column;align-items:stretch;gap:0;width:100%}
+  .hdr.open .nav > ul > li > a{display:flex;width:100%;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+}
