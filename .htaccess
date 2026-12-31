@@ -1,0 +1,123 @@
+# AMC massage .htaccess — staged 2026-12-31 from the live WordPress URL map.
+# Exact rules first, then query-string rules. No wildcard section: the live site has no blog, category, tag, or author archives.
+Options -Indexes
+DirectorySlash On
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# POST-SSL: Uncomment the 4 lines below AFTER Let's Encrypt is issued for anthonymassage.com and www.anthonymassage.com
+# RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+# RewriteCond %{HTTPS} off [OR]
+# RewriteCond %{HTTP_HOST} !^www\.anthonymassage\.com$ [NC]
+# RewriteRule ^(.*)$ https://www.anthonymassage.com/$1 [R=301,L,NE]
+
+# --- Exact path redirects (5) ---
+RewriteRule ^ai\-generated\-content\-disclaimer/?$ https://www.anthonymassage.com/privacy-policy/ [R=301,L,NE]
+RewriteRule ^feed/?$ https://www.anthonymassage.com/ [R=301,L,NE]
+RewriteRule ^massage\-staff\-portal/?$ https://www.anthonymassage.com/new-employees/ [R=301,L,NE]
+RewriteRule ^office\-staff\-portal/?$ https://www.anthonymassage.com/new-employees/ [R=301,L,NE]
+RewriteRule ^provider\-staff\-portal/?$ https://www.anthonymassage.com/new-employees/ [R=301,L,NE]
+
+# --- Exact query-string redirects (50) ---
+RewriteCond %{QUERY_STRING} (^|&)p=2(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=74(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/healthcare-disclaimer/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=75(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/hipaa-privacy-policy/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=77(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/office-tour/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=78(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/privacy-policy/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=79(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/review-us/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=81(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/terms-service/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=83(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/testimonials/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=517(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/describe-your-concern/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=728(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/contact-us/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=8918(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/anti-discrimination/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=9102(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/temple/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=9105(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/killeen/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=9325(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/geriatric-massage/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=9353(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/massage-to-lower-blood-pressure/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=9410(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/improve-flexibility-with-massage/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=9414(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/improve-posture-with-massage/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=9423(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/faster-injury-rehabilitation-with-massage/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=9427(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/massage-for-improved-blood-circulation/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=9431(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/post-surgery-recovery-and-massage/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=9558(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/accessibility/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=9671(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/thank-you-form/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=15240(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/massage-therapy-faqs/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=15591(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/good-faith-estimate/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=15739(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/deep-tissue-massage/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=15744(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/massage-for-headaches/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=15748(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/sports-massage/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=15752(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/swedish-massage-therapy/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=15908(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/special/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=16068(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/prenatal-massage/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=16240(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/relaxation-through-massage/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=16293(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/us/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=16966(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/ai-generated-content-disclaimer/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=17038(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/waco/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=17444(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/careers/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=17447(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/new-employees/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=17450(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/new-employees/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=17460(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/new-employees/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=17470(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/new-employees/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=17480(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/careers-center/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=17484(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/apply-now/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=17532(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/positions-available/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=17568(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/georgetown/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=17716(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/round-rock/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=17858(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/copperas-cove/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=17918(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/west-georgetown/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=18093(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/north-waco/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=18271(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/jarrell/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=18325(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/taylor/? [R=301,L,NE]
+RewriteCond %{QUERY_STRING} (^|&)p=18407(&|$)
+RewriteRule ^$ https://www.anthonymassage.com/hewitt/? [R=301,L,NE]
+</IfModule>
