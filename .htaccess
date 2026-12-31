@@ -6,11 +6,14 @@ DirectorySlash On
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
-# POST-SSL: Uncomment the 4 lines below AFTER Let's Encrypt is issued for anthonymassage.com and www.anthonymassage.com
-# RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
-# RewriteCond %{HTTPS} off [OR]
-# RewriteCond %{HTTP_HOST} !^www\.anthonymassage\.com$ [NC]
-# RewriteRule ^(.*)$ https://www.anthonymassage.com/$1 [R=301,L,NE]
+# www.anthonymassage.com is the main address. HTTP, and any host other than www,
+# 301 in one hop to https://www.anthonymassage.com and keep the path and query.
+# The acme path stays outside the redirect so a certificate can still be issued
+# for anthonymassage.com and www.anthonymassage.com.
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\.anthonymassage\.com$ [NC]
+RewriteRule ^(.*)$ https://www.anthonymassage.com/$1 [R=301,L,NE]
 
 # --- Exact path redirects (5) ---
 RewriteRule ^ai\-generated\-content\-disclaimer/?$ https://www.anthonymassage.com/privacy-policy/ [R=301,L,NE]
