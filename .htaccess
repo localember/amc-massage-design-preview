@@ -1,19 +1,11 @@
-# AMC massage .htaccess — staged 2026-12-31 from the live WordPress URL map.
-# Exact rules first, then query-string rules. No wildcard section: the live site has no blog, category, tag, or author archives.
+# AMC massage .htaccess. Legacy map first, then the canonical host rule.
+# Exact path rules, then exact query rules. No wildcard: there is no blog,
+# category, tag, or author archive. The canonical rule keeps the query string.
 Options -Indexes
 DirectorySlash On
 
 <IfModule mod_rewrite.c>
 RewriteEngine On
-
-# www.anthonymassage.com is the main address. HTTP, and any host other than www,
-# 301 in one hop to https://www.anthonymassage.com and keep the path and query.
-# The acme path stays outside the redirect so a certificate can still be issued
-# for anthonymassage.com and www.anthonymassage.com.
-RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
-RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} !^www\.anthonymassage\.com$ [NC]
-RewriteRule ^(.*)$ https://www.anthonymassage.com/$1 [R=301,L,NE]
 
 # --- Exact path redirects (5) ---
 RewriteRule ^ai\-generated\-content\-disclaimer/?$ https://www.anthonymassage.com/privacy-policy/ [R=301,L,NE]
@@ -88,7 +80,7 @@ RewriteRule ^$ https://www.anthonymassage.com/relaxation-through-massage/? [R=30
 RewriteCond %{QUERY_STRING} (^|&)p=16293(&|$)
 RewriteRule ^$ https://www.anthonymassage.com/us/? [R=301,L,NE]
 RewriteCond %{QUERY_STRING} (^|&)p=16966(&|$)
-RewriteRule ^$ https://www.anthonymassage.com/ai-generated-content-disclaimer/? [R=301,L,NE]
+RewriteRule ^$ https://www.anthonymassage.com/privacy-policy/? [R=301,L,NE]
 RewriteCond %{QUERY_STRING} (^|&)p=17038(&|$)
 RewriteRule ^$ https://www.anthonymassage.com/waco/? [R=301,L,NE]
 RewriteCond %{QUERY_STRING} (^|&)p=17444(&|$)
@@ -123,4 +115,12 @@ RewriteCond %{QUERY_STRING} (^|&)p=18325(&|$)
 RewriteRule ^$ https://www.anthonymassage.com/taylor/? [R=301,L,NE]
 RewriteCond %{QUERY_STRING} (^|&)p=18407(&|$)
 RewriteRule ^$ https://www.anthonymassage.com/hewitt/? [R=301,L,NE]
+
+# Canonical host and https. After the legacy map, so an old URL on http or the
+# bare host is one hop to the mapped https://www page. The acme path stays
+# outside this rule so a certificate can still be issued.
+RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\.anthonymassage\.com$ [NC]
+RewriteRule ^(.*)$ https://www.anthonymassage.com/$1 [R=301,L,NE]
 </IfModule>
